@@ -1,0 +1,324 @@
+
+
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Merriweather Sans", sans-serif;
+}
+
+:root {
+    --colorDark1: #112d4e;
+    --colorDark2: #3f72af;
+    --colorLight1: #dbe2ef;
+    --colorLight2: #f9f7f7;
+}
+
+.wrapper {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+   color: var(--colorLight2);
+    background-color: #112d4e;
+    background-image: linear-gradient(160deg, #112d4e 0%, #3f72af 100%);
+   color: #112d4e;
+   font-size: 18px; /* Change to the desired font size */
+  font-weight: bold;
+    overflow:scroll;
+    background-image: url('assets/sunset.jpg'); /* Replace 'path/to/your/image.jpg' with the path to your image */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: none;
+    
+}
+
+/* Heading and Tab Container */
+
+.center{
+    display: flex;
+    justify-content: center;
+    margin-left: 350px;
+}
+ .weather{
+    display: flex;
+    justify-content: center;
+ }
+.box{
+    position: absolute;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: rgb(10, 10, 10);
+    background-color: #4CAF50;
+    margin-left:  1050px; 
+    margin-top: 15px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+  }
+  
+  .custom-button:hover {
+    background-color: #45a049;
+}
+ 
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    word-spacing: 2px;
+    letter-spacing: 1.75px;
+    margin-block: 2rem;
+}
+
+.tabContainer {
+    width: 90%;
+   /* height: 100%;*/
+    max-width: 550px;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+    margin-top: 2rem;
+}
+
+.tab{
+    cursor: pointer;
+    font-size: 0.9rem;
+    letter-spacing:0.15rem; 
+    padding: 5px 8px;
+    text-transform: capitalize;
+    font-size: 1.35rem;
+    
+}
+.tab.currentTab{
+    background-color: rgba(104, 101, 101, 0.5);
+    border-radius: 4px;
+    font-size: 1.50rem;
+}
+.formContainer.active{
+    scale:1;
+    opacity:1;
+}
+
+.container{
+    display:flex;
+    justify-content: center;
+    align-items:center;
+    flex-direction: column;
+    margin-block: 2rem;
+
+}
+.container {
+    margin-block: 2rem;
+}
+
+.btn {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    padding: 10px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: var(--colorDark2);
+    padding:8px 20px;
+    margin-bottom:8px;
+}
+
+.sub-Container{
+    width:90%;
+    max-width: 100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.formContainer{
+     width: 90%;
+    max-width: 550px;
+    margin: 0 auto;
+    margin-bottom: 2rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0 10px;
+}
+
+.formContainer.active {
+    display: flex;
+}
+
+.formContainer input {
+    all: unset;
+    width: calc(100% - 80px);
+    height: 40px;
+    padding: 0 20px;
+    background-color: rgba(95, 96, 99, 0.5);
+    border-radius: 10px;
+}
+
+.formContainer input:focus {
+    outline: 3px solid rgba(5, 5, 5, 0.7);
+}
+.formContainer input::placeholder {
+    color: rgba(12, 12, 12, 0.7);
+}
+
+.formContainer .btn {
+    width: 40px;
+    height: 40px;
+     display: grid;
+    place-items: center; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: unset;
+    border-radius: 100%;
+}
+.btn{
+    font-size: bold;
+}
+
+.form-container .btn img {
+    object-fit: contain;
+}
+
+ .grantLocationContainer{
+    display: none;
+ }
+.grantLocationContainer{
+    display: flex;
+    flex-direction:column;
+    justify-content: center;
+    align-items: center;
+}
+
+.grantLocationContainer{
+    margin-bottom: 2rem;
+}
+.grantLocationContainer p:first-of-type{
+    font-size: 2rem;
+    font-weight: 600;
+}
+.grantLocationContainer p:last-of-type{
+    font-size: 1.50rem;
+    font-weight: 500;
+    margin-top: 0.75rem;
+    margin-bottom: 1.75rem;
+    letter-spacing: 0.75px;
+}
+
+.loadingContainer{
+  display:none;
+}
+.loadingContainer.active{
+  display:flex;
+}
+.loadingContainer p{
+    text-transform:uppercase;
+
+}
+.userInfoContainer img{
+    font-size:1.5rem;
+    font-weight:200;
+}
+
+.name{
+   display:flex;
+   align-items:center;
+   gap:0.5rem;
+   margin-bottom:1rem; 
+}
+.name p{
+    font-size:2rem;
+}
+.name img{
+    width:30px;
+    height:30px;
+}
+
+.userInfoContainer p{
+    font-size:1.5rem;
+    font-weight: 200;
+}
+.userInfoContainer p[data-temp]{
+    font-size:2.75rem;
+    font-weight:700;
+}
+.parameterContainer{
+    display:flex;
+    gap: 30px,40px;
+    justify-content:center;
+    align-items:center;
+    margin-top:2rem;
+    gap:10px,20px;
+}
+
+.parameter{
+    width:30%;
+    max-width:200px;
+    background-color:rgba(8, 8, 8, 0.5);
+    border-radius:5px;
+    padding:1rem;
+    padding-bottom: 0.5rem;
+    display:flex;
+    flex-direction:column;
+    gap:5px 0;
+    padding:0.8rem;
+    justify-content:space-between;
+    align-items:center;
+    border-radius: 5px;
+    width: 30%;
+    margin-right: 4px;
+    margin-top: 2px;
+     margin-bottom: 2px;
+    margin-block: 3rem;
+     color:#f9f7f7;
+     font-size: 5px ;
+}
+.parameter p {
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.parameter img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.parameterValue {
+    font-size: 0.8rem;
+    font-weight: 200;
+}
+
+.errorContainer {
+    display: none;
+}
+
+.errorContainer.active {
+    display: flex;
+    gap: 1rem 0;
+}
+
+.errorContainer p {
+    text-align: center;
+}
+
+.errorContainer img {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+.inputContainer {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .inputContainer label, .inputContainer input, .inputContainer button {
+    margin: 5px;
+  }
+  

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather Forecast</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"  crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 10px 20px;
+  font-size: 16px;
+  background-image: url('assets/suggu.jpg'); /* Replace 'path/to/your/image.jpg' with the path to your image */
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s ease;
+    margin: 0;
+    padding: 20px;
+    
+  }
+  .suggu{
+    padding: 10px 20px;
+    font-size: 16px;
+    color: rgb(10, 10, 10);
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+  }
+  .gracy{
+    padding: 10px 20px;
+    font-size: 16px;
+    color: rgb(10, 10, 10);
+    border: 2px solid black;
+    font:bold;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
+    border:5px;
+    background-color: rgb(218, 147, 42);
+    
+  }
+  
+ 
+  h1 {
+    text-align: center;
+    font-size: 50px;
+    color: #f0e8e8;
+  }
+
+  #cityInput {
+    width: 200px;
+    padding: 8px;
+    margin-right: 10px;
+    border-width: 10px;
+  }
+
+  #forecast {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #f0e8e8;
+    border-width: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    
+  }
+
+  .forecast-item {
+    margin-bottom: 15px;
+    border-bottom: 5px solid #c23737;
+    padding-bottom: 10px;
+  }
+
+  .forecast-item p {
+    margin: 5px 0;
+    font-size: 2px;
+  }
+  .weather-icon {
+    font-size: 30px;
+    margin-right: 10px;
+  }
+</style>
+<body>
+  <h1>Weather Forecast</h1>
+<div class="suggu">
+  <input type="text" id="cityInput" placeholder="Enter city name">
+  <button  class="gracy" onclick="getWeatherForecast()">Get Forecast</button>
+</div>
+
+  <div id="forecast"></div>
+     </table>
+  <script>
+    function getWeatherForecast() {
+      const apiKey = "168771779c71f3d64106d8a88376808a"; // Replace with your actual API key from OpenWeatherMap
+      const city = document.getElementById('cityInput').value;
+      const url = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric`;
+
+      fetch(url)
+        .then(response => response.json())
+        .then(data => {
+          displayForecast(data);
+        })
+        .catch(error => {
+          console.log('Error fetching data:', error);
+        });
+    }
+
+    function displayForecast(data) {
+      const forecastDiv = document.getElementById('forecast');
+      forecastDiv.innerHTML = ''; // Clear previous forecast data
+
+      if (data.cod === '200') {
+        const forecastList = data.list;
+        forecastList.forEach(forecast => {
+          const dateTime = new Date(forecast.dt * 1000);
+          const date = dateTime.toDateString();
+          const time = dateTime.toLocaleTimeString();
+          const temperature = forecast.main.temp;
+          const description = forecast.weather[0].description;
+
+          const iconCode = forecast.weather[0].icon;
+const weatherIconClass = getWeatherIconClass(iconCode);
+
+const forecastInfo = `<p>Date: ${date}, Time: ${time}</p>
+                      <p>Temperature: ${temperature}°C</p>
+                      <p>Description: ${description}</p>
+                      <i class="${weatherIconClass} weather-icon"></i>
+                      <hr>`;
+
+          forecastDiv.innerHTML += forecastInfo;
+        });
+      } else {
+        forecastDiv.innerHTML = '<p>Forecast not available for this city</p>';
+      }
+    }
+    function getWeatherIconClass(iconCode) {
+  // Map OpenWeatherMap icon codes to FontAwesome icons
+  const iconMapping = {
+    '01d': 'fas fa-sun', // clear sky day
+    '01n': 'fas fa-moon', // clear sky night
+    '02d': 'fas fa-cloud-sun', // few clouds day
+    '02n': 'fas fa-cloud-moon', // few clouds night
+    '03d': 'fas fa-cloud', // scattered clouds day
+    '03n': 'fas fa-cloud', // scattered clouds night
+    '04d': 'fas fa-cloud', // broken clouds day
+    '04n': 'fas fa-cloud', // broken clouds night
+    '09d': 'fas fa-cloud-showers-heavy', // showers day
+    '09n': 'fas fa-cloud-showers-heavy', // showers night
+    '10d': 'fas fa-cloud-rain', // rain day
+    '10n': 'fas fa-cloud-rain', // rain night
+    '11d': 'fas fa-bolt', // thunderstorm day
+    '11n': 'fas fa-bolt', // thunderstorm night
+    '13d': 'fas fa-snowflake', // snow day
+    '13n': 'fas fa-snowflake', // snow night
+    '50d': 'fas fa-smog', // mist day
+    '50n': 'fas fa-smog' // mist night
+  };
+
+  const weatherIconClass = iconMapping[iconCode];
+  
+  // Log to the console for debugging
+  console.log('Icon Code:', iconCode);
+  console.log('Weather Icon Class:', weatherIconClass);
+
+  return weatherIconClass;
+}
+
+     </script>
+</body>
+</html>

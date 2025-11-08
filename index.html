@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+
+    <script src="./script.js" defer></script>
+
+    <!-- Link CSS  -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- link fevicon -->
+    <link rel="icon" href="assets/fevicon.jpg">
+</head>
+
+<body>
+    <div class="box">
+    <button onclick="window.location.href='forcast.html'">forecast</button>
+</div>
+    
+    <div class="wrapper">
+        <table>
+            <div class="center">
+            <tr>
+                <td class="logo">
+                    <img src="assets/logo1.jpg">
+            </td>
+       <td class="weather"> <h1>Weather App</h1> </div></td>
+</tr>
+</div>
+</table>
+        <div class="tabContainer">
+            <p class="tab currentTab" data-userWeather>Your Weather</p>
+            <p class="tab" data-searchWeather>Search Weather</p>
+        </div>
+
+        <!-- Container -->
+        <div class="container">
+            <!-- Search Container -->
+            <div>
+            <form class="formContainer" data-searchForm>
+                <input type="text" id="cityinput" placeholder="Search for city..." data-searchInput />
+                <button class="btn" type="submit">
+                    <img src="./assets/search.jpg" width="20" height="20" loading="lazy" />
+                </button>
+            </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+            </form>
+            <div class=" sub-container grantLocationContainer">
+                <img src="./assets/location.jpg" width="80" height="80" loading="lazy" />
+                <p>Grant Location Access</p>
+                <p>Allow access to get weather information</p>
+                <button class="btn" data-grantAccess>Grant Access</button>
+            </div>
+
+            <div class="sub-Container loadingContainer">
+                <img src="./assets/lodings.gif" width="90" height="90" />
+                <p>Loading</p>
+            </div>
+           
+            <!-- Weather Info -->
+            <div class="userInfoContainer subContainer">
+                <div class="name">
+                    <p data-cityName></p>
+                    <img data-countryFlag />
+                </div>
+
+                <p data-weatherDesc></p>
+                <img data-weatherIcon />
+
+                <p data-temp></p>
+                <div class="loadingContainer"></div>
+
+              <div class="errorContainer">
+             <p data-errorText></p>
+           <button data-errorButton>Retry</button>
+          </div>
+
+         <div class="userInfoContainer">
+    <!-- Weather information display -->
+           <p data-cityName></p>
+   
+               </div>
+
+                <div class="parameterContainer">
+                    <!-- Wind Speed -->
+                    <div class="parameter">
+                        <img src="assets/wind.jpg"  width="90" height="90"> 
+                        <p>Wind</p>                   
+                        <p class="parameterValue" data-windspeed></p>
+                    </div>
+
+                    <!-- Humidity -->
+                    <div class="parameter">
+                        <img src="assets/humidity.jpg" width="90" height="90"alt="#" />
+                        <p>humidity</p>
+                        <p class="parameterValue" data-humidity></p>
+                    </div>
+
+                    <!-- Wind Speed -->
+                    <div class="parameter">
+                        <img src="assets/cloud.jpg" width="90" height="90" alt="#" />
+                        <p>clouds</p>
+                        <p class="parameterValue" data-clouds></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Not Found -->
+            <div class="errorContainer subContainer">
+                        <img src="./assets/not-found.jpg" data-errorImg width="90" height="90"/>
+                <p data-errorText></p>
+                <button class="btn" data-errorButton>Retry Now</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
